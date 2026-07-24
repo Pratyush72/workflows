@@ -1,0 +1,25 @@
+name: Radial Contribution Chart
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Grubersjoe/github-contribution-chart-generator@v1
+        with:
+          username: Pratyush72
+          type: radial
+          format: svg
+          year: last
+          out: github-contribution-grid-radial.svg
+      - name: Commit & Push
+        run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git add -f github-contribution-grid-radial.svg
+          git commit -m "update radial contribution chart" || echo "no changes"
+          git push origin main:output --force
